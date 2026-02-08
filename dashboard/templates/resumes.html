@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Resumes - Internship Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Resume Pool</h2>
+    <form method="POST" action="{{ url_for('main.scan_resumes') }}">
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-folder-check me-1"></i>Scan Resumes Directory
+        </button>
+    </form>
+</div>
+
+<div class="alert alert-info">
+    <i class="bi bi-info-circle me-2"></i>
+    Place your resume files (PDF, DOCX, or TXT) in the <code>resumes/</code> directory, then click "Scan Resumes Directory" to import them.
+    The system will extract keywords and match them against job postings automatically.
+</div>
+
+<!-- Imported Resumes -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-file-earmark-person me-2"></i>Imported Resumes</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Keywords</th>
+                        <th>Target Roles</th>
+                        <th>Imported</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resume in resumes %}
+                    <tr>
+                        <td><strong>{{ resume.name }}</strong></td>
+                        <td><span class="badge bg-secondary">{{ resume.file_type }}</span></td>
+                        <td>
+                            {% for kw in resume.keywords.split(',')[:10] %}
+                            <span class="badge bg-outline-info border me-1">{{ kw.strip() }}</span>
+                            {% endfor %}
+                            {% if resume.keywords.split(',')|length > 10 %}
+                            <span class="badge bg-outline-secondary border">+{{ resume.keywords.split(',')|length - 10 }} more</span>
+                            {% endif %}
+                        </td>
+                        <td><small>{{ resume.target_roles[:60] }}</small></td>
+                        <td><small>{{ resume.created_at.strftime('%m/%d/%Y') if resume.created_at else 'N/A' }}</small></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No resumes imported yet. Add files to the resumes/ directory and click "Scan".
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Directory Scan Results -->
+{% if dir_resumes %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-folder me-2"></i>Files in Resumes Directory</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="list-group list-group-flush">
+            {% for r in dir_resumes %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong>{{ r.name }}.{{ r.file_type }}</strong>
+                        <br>
+                        <small class="text-muted">
+                            Keywords: {{ r.keywords_flat[:100] }}{% if r.keywords_flat|length > 100 %}...{% endif %}
+                        </small>
+                    </div>
+                    <div>
+                        {% if r.contact_info and r.contact_info.email %}
+                        <small class="text-muted d-block">{{ r.contact_info.email }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

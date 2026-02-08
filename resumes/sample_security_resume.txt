@@ -1,0 +1,46 @@
+Jane Smith
+janesmith@example.com | (555) 987-6543
+linkedin.com/in/janesmith | github.com/janesmith
+
+EDUCATION
+Master of Science in Cybersecurity
+Georgia Institute of Technology - Expected December 2026
+GPA: 3.9/4.0
+
+Bachelor of Science in Computer Science
+University of Texas at Austin - May 2025
+GPA: 3.7/4.0
+Relevant Coursework: Network Security, Cryptography, Ethical Hacking, Secure Software Development, Digital Forensics, Operating Systems Security
+
+CERTIFICATIONS
+CompTIA Security+ (2024)
+AWS Certified Cloud Practitioner (2024)
+
+TECHNICAL SKILLS
+Security Tools: Burp Suite, Nmap, Wireshark, Metasploit, OWASP ZAP, Ghidra, IDA Pro
+Languages: Python, C, C++, Java, Bash, SQL, PowerShell
+Cloud: AWS, Azure, GCP, Docker, Kubernetes
+Security: Penetration Testing, Vulnerability Assessment, SIEM, SOC, Incident Response
+Compliance: OWASP Top 10, NIST, ISO 27001, PCI-DSS
+Networking: TCP/IP, DNS, HTTP/HTTPS, Firewall, IDS/IPS, VPN, Zero Trust
+
+EXPERIENCE
+Security Engineering Intern | CyberDefense Corp | Atlanta, GA | Summer 2025
+- Conducted penetration testing on web applications identifying 15+ vulnerabilities
+- Developed automated vulnerability scanning scripts using Python and Nmap
+- Assisted SOC team with incident response and threat analysis
+- Created security documentation and compliance reports for OWASP standards
+
+Undergraduate Research Assistant | UT Austin Security Lab | 2024-2025
+- Researched authentication bypass techniques in IoT devices
+- Published findings on OAuth implementation vulnerabilities
+- Developed proof-of-concept exploits for academic purposes
+
+PROJECTS
+Web Application Firewall | Python, Flask, Machine Learning
+- Built ML-based WAF that detects SQL injection and XSS attacks with 95% accuracy
+- Implemented real-time traffic analysis and alerting system
+
+Network Intrusion Detection System | Python, Scapy, Elasticsearch
+- Developed NIDS using deep packet inspection and anomaly detection
+- Integrated with ELK stack for log analysis and visualization

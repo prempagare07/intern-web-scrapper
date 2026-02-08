@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Applications - Internship Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Applications</h2>
+    <form method="POST" action="{{ url_for('main.auto_match') }}">
+        <button type="submit" class="btn btn-info">
+            <i class="bi bi-lightning me-1"></i>Auto-Match All Jobs
+        </button>
+    </form>
+</div>
+
+<!-- Status Filter Cards -->
+<div class="row g-3 mb-4">
+    {% for status, count in status_counts.items() %}
+    <div class="col">
+        <a href="?status={{ status }}" class="text-decoration-none">
+            <div class="card text-center {{ 'border-primary' if status_filter == status }}">
+                <div class="card-body py-2">
+                    <h4 class="mb-0">{{ count }}</h4>
+                    <small class="text-{{ 'success' if status == 'offer' else 'primary' if status == 'applied' else 'warning' if status in ['interview', 'ready'] else 'danger' if status in ['rejected', 'withdrawn'] else 'secondary' }}">
+                        {{ status|title }}
+                    </small>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+    <div class="col">
+        <a href="?" class="text-decoration-none">
+            <div class="card text-center {{ 'border-primary' if not status_filter }}">
+                <div class="card-body py-2">
+                    <h4 class="mb-0">{{ applications.total }}</h4>
+                    <small class="text-info">All</small>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Applications Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Resume</th>
+                        <th>Match</th>
+                        <th>Status</th>
+                        <th>Applied</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications.items %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('main.job_detail', job_id=app.job_id) }}">
+                                {{ app.job.title[:40] }}{% if app.job.title|length > 40 %}...{% endif %}
+                            </a>
+                        </td>
+                        <td>{{ app.job.company or 'N/A' }}</td>
+                        <td>
+                            {% if app.resume %}
+                            <small>{{ app.resume.name }}</small>
+                            {% else %}
+                            <small class="text-muted">None</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="progress" style="width: 80px; height: 20px;">
+                                <div class="progress-bar bg-{{ 'success' if app.match_score >= 60 else 'warning' if app.match_score >= 30 else 'danger' }}"
+                                     style="width: {{ app.match_score }}%">
+                                    {{ app.match_score }}%
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if app.status == 'offer' else 'primary' if app.status == 'applied' else 'warning' if app.status in ['interview', 'ready'] else 'danger' if app.status in ['rejected', 'withdrawn'] else 'secondary' }}">
+                                {{ app.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <small>{{ app.applied_at.strftime('%m/%d/%Y') if app.applied_at else '-' }}</small>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('main.update_application', app_id=app.id) }}" class="d-flex gap-1">
+                                <select name="status" class="form-select form-select-sm" style="width: 110px;">
+                                    {% for s in ['pending', 'ready', 'applied', 'interview', 'rejected', 'offer', 'withdrawn'] %}
+                                    <option value="{{ s }}" {{ 'selected' if app.status == s }}>{{ s }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-check"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No applications yet. Use "Auto-Match" or apply from the Jobs page.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if applications.pages > 1 %}
+<nav class="mt-3">
+    <ul class="pagination justify-content-center">
+        {% if applications.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ applications.prev_num }}&status={{ status_filter }}">Previous</a>
+        </li>
+        {% endif %}
+        {% for p in applications.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if p %}
+            <li class="page-item {{ 'active' if p == applications.page }}">
+                <a class="page-link" href="?page={{ p }}&status={{ status_filter }}">{{ p }}</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endfor %}
+        {% if applications.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ applications.next_num }}&status={{ status_filter }}">Next</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

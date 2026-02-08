@@ -1,0 +1,41 @@
+Alex Johnson
+alexjohnson@example.com | (555) 456-7890
+linkedin.com/in/alexjohnson | github.com/alexjohnson
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Washington - Expected June 2027
+GPA: 3.75/4.0
+Relevant Coursework: Operating Systems, Computer Networks, Distributed Systems, Cloud Computing, Systems Programming
+
+TECHNICAL SKILLS
+Languages: Python, Go, Bash, Java, C, SQL
+Infrastructure: AWS (EC2, S3, ECS, Lambda, CloudWatch), GCP, Terraform, Ansible
+Containers: Docker, Kubernetes, Helm, containerd
+Monitoring: Prometheus, Grafana, Datadog, PagerDuty, ELK Stack
+CI/CD: Jenkins, GitHub Actions, ArgoCD, GitLab CI
+Networking: TCP/IP, DNS, HTTP/HTTPS, Load Balancing, Nginx, HAProxy
+OS: Linux (Ubuntu, CentOS, RHEL), systemd, cgroups
+
+EXPERIENCE
+DevOps/SRE Intern | CloudScale Systems | Seattle, WA | Summer 2025
+- Managed Kubernetes clusters running 200+ microservices in production
+- Built monitoring dashboards in Grafana tracking SLIs/SLOs for 50+ services
+- Automated infrastructure provisioning using Terraform, reducing setup time by 60%
+- Implemented incident response runbooks and participated in on-call rotation
+- Optimized CI/CD pipelines in Jenkins reducing build times by 35%
+
+Systems Administrator (Part-time) | UW IT Department | 2024-Present
+- Maintain Linux servers hosting university web applications
+- Automated backup and monitoring scripts using Python and Bash
+- Managed user authentication via LDAP and SSO integration
+
+PROJECTS
+Auto-Scaling Platform | Go, Kubernetes, Prometheus, Terraform
+- Built custom Kubernetes autoscaler using Prometheus metrics
+- Implemented horizontal pod autoscaling based on custom business metrics
+- Achieved 99.9% uptime SLA in test environment
+
+Distributed Log Aggregation System | Python, Kafka, Elasticsearch, Docker
+- Designed and built centralized logging pipeline processing 1M+ events/day
+- Implemented real-time alerting for error rate spikes using custom SLO definitions

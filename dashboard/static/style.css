@@ -1,0 +1,94 @@
+/* Internship Tracker Dashboard Styles */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #1a1d21;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+}
+
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-1px);
+}
+
+.progress {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-bottom-width: 2px;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.list-group-item {
+    border-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.15s ease;
+}
+
+.list-group-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.form-select-sm,
+.btn-sm {
+    font-size: 0.8rem;
+}
+
+footer {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Status badge colors */
+.badge.bg-outline-primary {
+    background: transparent;
+    color: #0d6efd;
+    border: 1px solid #0d6efd;
+}
+
+.badge.bg-outline-info {
+    background: transparent;
+    color: #0dcaf0;
+    border: 1px solid #0dcaf0;
+}
+
+.badge.bg-outline-secondary {
+    background: transparent;
+    color: #6c757d;
+    border: 1px solid #6c757d;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+}

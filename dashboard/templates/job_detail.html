@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} - Internship Tracker{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.jobs_list') }}">Jobs</a></li>
+        <li class="breadcrumb-item active">{{ job.title[:50] }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">{{ job.title }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Company:</strong> {{ job.company or 'N/A' }}</p>
+                        <p><strong>Location:</strong> {{ job.location or 'N/A' }}</p>
+                        <p><strong>Role Category:</strong>
+                            <span class="badge bg-info">{{ job.role_category or 'General' }}</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Source:</strong> <span class="badge bg-secondary">{{ job.source }}</span></p>
+                        <p><strong>Industry:</strong> {{ job.industry or 'N/A' }}</p>
+                        {% if job.salary_info %}
+                        <p><strong>Salary:</strong> {{ job.salary_info }}</p>
+                        {% endif %}
+                        {% if job.hiring_manager %}
+                        <p><strong>Hiring Manager:</strong> {{ job.hiring_manager }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if job.keywords %}
+                <div class="mb-3">
+                    <strong>Keywords:</strong><br>
+                    {% for kw in job.keywords.split(',') %}
+                    <span class="badge bg-outline-primary border me-1 mb-1">{{ kw.strip() }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if job.description %}
+                <div class="mb-3">
+                    <strong>Description:</strong>
+                    <p class="mt-2">{{ job.description }}</p>
+                </div>
+                {% endif %}
+
+                <a href="{{ job.url }}" target="_blank" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>View Original Posting
+                </a>
+            </div>
+        </div>
+
+        <!-- Existing Applications -->
+        {% if applications %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Applications</h5>
+            </div>
+            <div class="card-body">
+                {% for app in applications %}
+                <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">
+                    <div>
+                        <span class="badge bg-{{ 'success' if app.status == 'offer' else 'primary' if app.status == 'applied' else 'warning' if app.status == 'interview' else 'danger' if app.status == 'rejected' else 'secondary' }}">
+                            {{ app.status }}
+                        </span>
+                        <span class="ms-2">Score: {{ app.match_score }}%</span>
+                        {% if app.resume %}
+                        <span class="ms-2 text-muted">Resume: {{ app.resume.name }}</span>
+                        {% endif %}
+                    </div>
+                    <form method="POST" action="{{ url_for('main.update_application', app_id=app.id) }}" class="d-flex gap-2">
+                        <select name="status" class="form-select form-select-sm" style="width: auto;">
+                            {% for s in ['pending', 'ready', 'applied', 'interview', 'rejected', 'offer', 'withdrawn'] %}
+                            <option value="{{ s }}" {{ 'selected' if app.status == s }}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <!-- Apply Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Apply with Resume</h5>
+            </div>
+            <div class="card-body">
+                {% if matches %}
+                <form method="POST" action="{{ url_for('main.create_application', job_id=job.id) }}">
+                    <div class="mb-3">
+                        <label class="form-label">Select Resume</label>
+                        <select name="resume_id" class="form-select">
+                            {% for m in matches %}
+                            <option value="{{ m.resume.id }}">
+                                {{ m.resume.name }} ({{ m.score }}% match)
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-send me-1"></i>Create Application
+                    </button>
+                </form>
+                {% else %}
+                <p class="text-muted">No resumes available. <a href="{{ url_for('main.resumes_list') }}">Upload one</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Match Scores -->
+        {% if matches %}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Resume Match Scores</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for m in matches %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ m.resume.name }}</strong>
+                            <span class="badge bg-{{ 'success' if m.score >= 60 else 'warning' if m.score >= 30 else 'danger' }}">
+                                {{ m.score }}%
+                            </span>
+                        </div>
+                        {% if m.matched_keywords %}
+                        <small class="text-muted">
+                            Matched: {{ m.matched_keywords|join(', ') }}
+                        </small>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

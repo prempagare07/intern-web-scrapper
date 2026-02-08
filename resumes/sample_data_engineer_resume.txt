@@ -1,0 +1,42 @@
+Sarah Chen
+sarahchen@example.com | (555) 234-5678
+linkedin.com/in/sarahchen | github.com/sarahchen
+
+EDUCATION
+Bachelor of Science in Data Science
+Carnegie Mellon University - Expected May 2027
+GPA: 3.85/4.0
+Relevant Coursework: Database Systems, Data Engineering, Machine Learning, Statistics, Big Data Analytics, Cloud Computing, ETL Architecture
+
+TECHNICAL SKILLS
+Languages: Python, SQL, Scala, Java, R, Bash
+Data Engineering: Apache Spark, Apache Kafka, Apache Airflow, dbt, Flink
+Databases: PostgreSQL, MySQL, MongoDB, Redis, Snowflake, BigQuery, Redshift
+Cloud: AWS (S3, Glue, EMR, Redshift, Lambda), GCP (BigQuery, Dataflow), Azure
+Tools: Docker, Kubernetes, Terraform, Git, GitHub Actions
+Data Processing: Pandas, NumPy, PySpark, ETL Pipelines, Data Modeling
+Visualization: Tableau, Looker, Matplotlib, Plotly
+
+EXPERIENCE
+Data Engineering Intern | DataFlow Analytics | Pittsburgh, PA | Summer 2025
+- Built and maintained ETL pipelines processing 5TB+ of data daily using Apache Spark
+- Designed data models in Snowflake supporting 50+ downstream analytics queries
+- Implemented real-time streaming pipeline using Kafka and Flink
+- Created automated data quality checks reducing data incidents by 70%
+- Orchestrated workflows using Apache Airflow with 100+ DAGs
+
+Research Assistant | CMU Data Systems Lab | 2024-Present
+- Researched query optimization techniques for distributed databases
+- Implemented prototype column-store database engine in Scala
+- Analyzed performance benchmarks across different data storage formats
+
+PROJECTS
+Real-Time Analytics Dashboard | Python, Kafka, Spark Streaming, PostgreSQL, React
+- Built end-to-end streaming analytics platform processing 100K events/second
+- Implemented exactly-once semantics for data consistency
+- Created React dashboard for real-time metric visualization
+
+Data Lake Architecture | AWS S3, Glue, Athena, Terraform
+- Designed and deployed data lake on AWS serving 10+ data consumers
+- Implemented data governance policies and access controls
+- Automated infrastructure deployment using Terraform and CI/CD

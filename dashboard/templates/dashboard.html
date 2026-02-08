@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Internship Tracker{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Total Jobs</h6>
+                        <h2 class="mb-0 mt-2">{{ total_jobs }}</h2>
+                    </div>
+                    <i class="bi bi-briefcase fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Applications</h6>
+                        <h2 class="mb-0 mt-2">{{ total_applications }}</h2>
+                    </div>
+                    <i class="bi bi-send fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-warning text-dark h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Interviews</h6>
+                        <h2 class="mb-0 mt-2">{{ interview_count }}</h2>
+                    </div>
+                    <i class="bi bi-camera-video fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Offers</h6>
+                        <h2 class="mb-0 mt-2">{{ offer_count }}</h2>
+                    </div>
+                    <i class="bi bi-trophy fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Breakdown -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>Application Pipeline</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Pending</span>
+                        <span class="badge bg-secondary">{{ pending_count }}</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-secondary" style="width: {{ (pending_count / (total_applications or 1) * 100)|int }}%"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Applied</span>
+                        <span class="badge bg-primary">{{ applied_count }}</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-primary" style="width: {{ (applied_count / (total_applications or 1) * 100)|int }}%"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Interviews</span>
+                        <span class="badge bg-warning text-dark">{{ interview_count }}</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning" style="width: {{ (interview_count / (total_applications or 1) * 100)|int }}%"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Offers</span>
+                        <span class="badge bg-success">{{ offer_count }}</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: {{ (offer_count / (total_applications or 1) * 100)|int }}%"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Rejected</span>
+                        <span class="badge bg-danger">{{ rejected_count }}</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-danger" style="width: {{ (rejected_count / (total_applications or 1) * 100)|int }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-tags me-2"></i>Jobs by Role</h5>
+            </div>
+            <div class="card-body">
+                {% if role_stats %}
+                    {% for role, count in role_stats.items() %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>{{ role }}</span>
+                            <span class="badge bg-info">{{ count }}</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info" style="width: {{ (count / (total_jobs or 1) * 100)|int }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No jobs scraped yet. Click "Scrape Jobs" to get started.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Jobs</h5>
+                <a href="{{ url_for('main.jobs_list') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for job in recent_jobs %}
+                    <a href="{{ url_for('main.job_detail', job_id=job.id) }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="mb-1">{{ job.title }}</h6>
+                                <small class="text-muted">{{ job.company }} &mdash; {{ job.location or 'N/A' }}</small>
+                            </div>
+                            <small class="text-muted">
+                                <span class="badge bg-secondary">{{ job.role_category or 'General' }}</span>
+                            </small>
+                        </div>
+                    </a>
+                    {% else %}
+                    <div class="list-group-item text-muted">No jobs yet. Run a scrape to get started.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-send me-2"></i>Recent Applications</h5>
+                <a href="{{ url_for('main.applications_list') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for app in recent_apps %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="mb-1">{{ app.job.title }}</h6>
+                                <small class="text-muted">{{ app.job.company }}</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-{{ 'success' if app.status == 'offer' else 'primary' if app.status == 'applied' else 'warning' if app.status == 'interview' else 'danger' if app.status == 'rejected' else 'secondary' }}">
+                                    {{ app.status }}
+                                </span>
+                                <br>
+                                <small class="text-muted">Score: {{ app.match_score }}%</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="list-group-item text-muted">No applications yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

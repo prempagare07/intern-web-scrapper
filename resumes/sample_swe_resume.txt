@@ -1,0 +1,37 @@
+John Doe
+johndoe@example.com | (555) 123-4567
+linkedin.com/in/johndoe | github.com/johndoe
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley - Expected May 2027
+GPA: 3.8/4.0
+Relevant Coursework: Data Structures, Algorithms, Operating Systems, Database Systems, Software Engineering, Distributed Systems
+
+TECHNICAL SKILLS
+Languages: Python, Java, JavaScript, TypeScript, C++, SQL, HTML, CSS
+Frameworks: React, Node.js, Express, Django, Flask, Spring Boot
+Cloud & DevOps: AWS (EC2, S3, Lambda), Docker, Kubernetes, GitHub Actions, CI/CD
+Databases: PostgreSQL, MongoDB, Redis, MySQL
+Tools: Git, Linux, REST API, GraphQL, Agile/Scrum
+
+EXPERIENCE
+Software Engineering Intern | TechStartup Inc. | San Francisco, CA | Summer 2025
+- Developed a microservices-based API using Python and Flask, handling 10K+ requests/day
+- Built a React frontend dashboard for real-time analytics with TypeScript
+- Implemented CI/CD pipeline using GitHub Actions, reducing deployment time by 40%
+- Collaborated with cross-functional team using Agile methodology
+
+Teaching Assistant | UC Berkeley CS Department | Fall 2024
+- Assisted 200+ students in Data Structures and Algorithms course
+- Led weekly discussion sections and office hours
+- Created automated grading scripts in Python
+
+PROJECTS
+E-Commerce Platform | Python, Django, PostgreSQL, Docker, AWS
+- Built full-stack e-commerce application with user authentication and payment processing
+- Deployed on AWS using Docker containers with auto-scaling
+
+Real-Time Chat Application | JavaScript, Node.js, React, MongoDB, WebSocket
+- Developed real-time messaging app supporting 100+ concurrent users
+- Implemented end-to-end encryption for secure communication
